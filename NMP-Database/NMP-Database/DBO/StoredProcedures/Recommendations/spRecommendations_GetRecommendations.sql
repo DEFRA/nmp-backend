@@ -49,6 +49,7 @@ BEGIN
 		[Crops].[SwardManagementID] AS Crop_SwardManagementID,
 		[Crops].[PotentialCut] AS Crop_PotentialCut,
 		[Crops].[CropGroupName] AS Crop_CropGroupName,
+		[Crops].[IsPermanentSward] AS Crop_IsPermanentSward,
         [Crops].[CreatedOn] AS Crop_CreatedOn,
         [Crops].[CreatedByID] AS Crop_CreatedByID,
         [Crops].[ModifiedOn] AS Crop_ModifiedOn,
