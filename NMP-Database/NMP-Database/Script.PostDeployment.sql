@@ -1439,10 +1439,10 @@ BEGIN
     (15, 1, N'Bull for breeding from 24 months', N'Bull for breeding, over 25 months', 48, 48, 22, 22, NULL,1, 15),
     (16, 2, N'Weaner place, 7 to 13 kg', N'Weaner place (7 to 13 kg)', 1, 1, 0.34, 0.34, 71,0, 16),
     (17, 2, N'Weaner place, 13 to 31 kg', N'Weaner place (13 to 31 kg)', 4.2, 4.2, 1.8, 1.8, 82,0, 17),
-    (18, 2, N'Grower place, 31 to 66 kg (dry fed)', N'Grower place (31 to 66 kg) (dry fed)', 7.7, 7.7, 3.9, 3.9, 88,0, 18),
-    (19, 2, N'Grower place, 31 to 66 kg (liquid fed)', N'Grower place (31 to 66 kg) (liquid fed)', 7.7, 7.7, 3.9, 3.9, 88,0, 19),
-    (20, 2, N'Finisher place, 66 kg and over (dry fed)', N'Finisher place (66 kg to slaughter) (dry fed)', 10.6, 10.6, 5.6,5.6, 86,0, 20),
-    (21, 2, N'Finisher place, 66 kg and over (liquid fed)', N'Finisher place (66 kg to slaughter) (liquid fed)', 10.6, 10.6, 5.6, 5.6,86,0, 21),
+    (18, 2, N'Grower place, 31 to 66 kg (dry fed)', N'Grower place 31 to 66 kg - dry fed', 7.7, 7.7, 3.9, 3.9, 88,0, 18),
+    (19, 2, N'Grower place, 31 to 66 kg (liquid fed)', N'Grower place 31 to 66 kg - liquid fed', 7.7, 7.7, 3.9, 3.9, 88,0, 19),
+    (20, 2, N'Finisher place, 66 kg and over (dry fed)', N'Finisher place 66 kg to slaughter - dry fed', 10.6, 10.6, 5.6,5.6, 86,0, 20),
+    (21, 2, N'Finisher place, 66 kg and over (liquid fed)', N'Finisher place 66 kg to slaughter - liquid fed', 10.6, 10.6, 5.6, 5.6,86,0, 21),
     (22, 2, N'Maiden gilt place, 66 kg and over', N'Maiden gilt place', 11.1, 11.1, 5.8, 5.8, 80,0, 22),
     (23, 2, N'Sow place, 66 kg and over, with litter, up to 7 kg, fed on diet supplement with synthetic amino acids', N'Sow place (including litter up to 7 kg) fed on a diet supplemented with synthetic amino acids', 16, 16, 13.5, 13.5, 100,0, 23),
     (24, 2, N'Sow place, 66 kg and over, with litter, up to 7 kg, diet without synthetic amino acids (low protein diet)', N'Sow place (including litter up to 7 kg) fed on a diet without synthetic amino acids', 18, 18, 13.5, 13.5, 100,0, 24),
@@ -1468,6 +1468,59 @@ BEGIN
     (44, 5, @Horse, @Horse, 21, 21, 20, 20, NULL,1, 44);
     SET IDENTITY_INSERT [dbo].[LivestockTypes] OFF
 END
+
+--16-11-2026 Scotland livestock type names
+IF EXISTS (SELECT 1 FROM [dbo].[LivestockTypes])
+BEGIN
+DECLARE @Ostrich NVARCHAR(50) = N'Ostrich';
+DECLARE @Horse NVARCHAR(50) = N'Horse';
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Calf, up to 3 months' WHERE [ID] = 1
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Dairy heifer replacement, 3 to 13 months' WHERE [ID] = 3
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Dairy heifer replacement, 13 months to first calf ' WHERE [ID] = 4
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Dairy cow (over 9000 litres milk yield)' WHERE [ID] = 5
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Dairy cow (6000-9000 litres milk yield)' WHERE [ID] = 6
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Dairy cow (up to 6000 litres milk yield)' WHERE [ID] = 7
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Steer/heifer, 3 to 13 months' WHERE [ID] = 8
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Steer/heifer, 13 to 25 months' WHERE [ID] = 9
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Steer/heifer, over 25 months' WHERE [ID] = 10
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Beef suckler cow (up to 500 kg)' WHERE [ID] = 11
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Beef suckler cow (over 500 kg)' WHERE [ID] = 12
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Bull beef, 3 months and over' WHERE [ID] = 13
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Bull for breeding, 3 to 25 months' WHERE [ID] = 14
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Bull for breeding, over 25 months' WHERE [ID] = 15
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Weaner place (7 to 13 kg)' WHERE [ID] = 16
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Weaner place (13 to 31 kg)' WHERE [ID] = 17
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Grower place 31 to 66 kg - dry fed' WHERE [ID] = 18
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Grower place 31 to 66 kg - liquid fed' WHERE [ID] = 19
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Finisher place 66 kg to slaughter - dry fed' WHERE [ID] = 20
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Finisher place 66 kg to slaughter - liquid fed' WHERE [ID] = 21
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Maiden gilt place' WHERE [ID] = 22
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Sow place (including litter up to 7 kg) fed on a diet supplemented with synthetic amino acids' WHERE [ID] = 23
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Sow place (including litter up to 7 kg) fed on a diet without synthetic amino acids' WHERE [ID] = 24
+UPDATE [dbo].[LivestockTypes] SET [Name] = N'Breeding boar from 66 kg to 150 kg', [ScotlandName] = N'Breeding boar 66 kg to 150 kg' WHERE [ID] = 25
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Breeding boar over 150 kg' WHERE [ID] = 26
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Laying chickens up to 17 weeks' WHERE [ID] = 27
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Laying chickens (caged) over 17 weeks' WHERE [ID] = 28
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Laying chickens (free range) over 17 weeks' WHERE [ID] = 29
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Broiler chickens (table)' WHERE [ID] = 30
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Broiler chickens (breeder) up to 25 weeks' WHERE [ID] = 31
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Broiler chickens (breeder) 25 weeks and over' WHERE [ID] = 32
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Turkeys (male)' WHERE [ID] = 33
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Turkeys (female)' WHERE [ID] = 34
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Ducks' WHERE [ID] = 35
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = @Ostrich WHERE [ID] = 36
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Lamb (from 6 months up to 9 months)' WHERE [ID] = 37
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Lamb/hogg (from 9 months old to first lambing, tupping or slaughter)' WHERE [ID] = 38
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Sheep up to 60 kg (inc lamb to 6 months where applicable)' WHERE [ID] = 39
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Sheep over 60 kg (inc lamb to 6 months where applicable)' WHERE [ID] = 40
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Goat' WHERE [ID] = 41
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Breeding deer' WHERE [ID] = 42
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Deer (other)' WHERE [ID] = 43
+UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = @Horse WHERE [ID] = 44
+END
+
+
+
 GO
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[MaterialStates])
@@ -2169,54 +2222,5 @@ BEGIN
     ALTER COLUMN [Year] INT NOT NULL;
 END
 
---16-11-2026 Scotland livestock type names
-IF EXISTS (SELECT 1 FROM [dbo].[LivestockTypes])
-BEGIN
-DECLARE @Ostrich NVARCHAR(50) = N'Ostrich';
-DECLARE @Horse NVARCHAR(50) = N'Horse';
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Calf, up to 3 months' WHERE [ID] = 1
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Dairy heifer replacement, 3 to 13 months' WHERE [ID] = 3
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Dairy heifer replacement, 13 months to first calf ' WHERE [ID] = 4
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Dairy cow (over 9000 litres milk yield)' WHERE [ID] = 5
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Dairy cow (6000-9000 litres milk yield)' WHERE [ID] = 6
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Dairy cow (up to 6000 litres milk yield)' WHERE [ID] = 7
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Steer/heifer, 3 to 13 months' WHERE [ID] = 8
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Steer/heifer, 13 to 25 months' WHERE [ID] = 9
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Steer/heifer, over 25 months' WHERE [ID] = 10
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Beef suckler cow (up to 500 kg)' WHERE [ID] = 11
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Beef suckler cow (over 500 kg)' WHERE [ID] = 12
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Bull beef, 3 months and over' WHERE [ID] = 13
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Bull for breeding, 3 to 25 months' WHERE [ID] = 14
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Bull for breeding, over 25 months' WHERE [ID] = 15
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Weaner place (7 to 13 kg)' WHERE [ID] = 16
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Weaner place (13 to 31 kg)' WHERE [ID] = 17
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Grower place (31 to 66 kg) (dry fed)' WHERE [ID] = 18
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Grower place (31 to 66 kg) (liquid fed)' WHERE [ID] = 19
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Finisher place (66 kg to slaughter) (dry fed)' WHERE [ID] = 20
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Finisher place (66 kg to slaughter) (liquid fed)' WHERE [ID] = 21
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Maiden gilt place' WHERE [ID] = 22
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Sow place (including litter up to 7 kg) fed on a diet supplemented with synthetic amino acids' WHERE [ID] = 23
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Sow place (including litter up to 7 kg) fed on a diet without synthetic amino acids' WHERE [ID] = 24
-UPDATE [dbo].[LivestockTypes] SET [Name] = N'Breeding boar from 66 kg to 150 kg', [ScotlandName] = N'Breeding boar 66 kg to 150 kg' WHERE [ID] = 25
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Breeding boar over 150 kg' WHERE [ID] = 26
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Laying chickens up to 17 weeks' WHERE [ID] = 27
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Laying chickens (caged) over 17 weeks' WHERE [ID] = 28
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Laying chickens (free range) over 17 weeks' WHERE [ID] = 29
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Broiler chickens (table)' WHERE [ID] = 30
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Broiler chickens (breeder) up to 25 weeks' WHERE [ID] = 31
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Broiler chickens (breeder) 25 weeks and over' WHERE [ID] = 32
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Turkeys (male)' WHERE [ID] = 33
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Turkeys (female)' WHERE [ID] = 34
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Ducks' WHERE [ID] = 35
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = @Ostrich WHERE [ID] = 36
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Lamb (from 6 months up to 9 months)' WHERE [ID] = 37
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Lamb/hogg (from 9 months old to first lambing, tupping or slaughter)' WHERE [ID] = 38
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Sheep up to 60 kg (inc lamb to 6 months where applicable)' WHERE [ID] = 39
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Sheep over 60 kg (inc lamb to 6 months where applicable)' WHERE [ID] = 40
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Goat' WHERE [ID] = 41
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Breeding deer' WHERE [ID] = 42
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Deer (other)' WHERE [ID] = 43
-UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = @Horse WHERE [ID] = 44
-END
 
 GO -- do not remove this GO
