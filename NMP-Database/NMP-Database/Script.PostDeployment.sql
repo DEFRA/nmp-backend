@@ -1686,10 +1686,17 @@ END
 IF NOT EXISTS (SELECT 1 FROM [dbo].[PscIndexes])
 BEGIN
     SET IDENTITY_INSERT [dbo].[PscIndexes] ON
-    INSERT INTO [PscIndexes] (ID,[Name]) values(1,'PSC Index 1 (including peaty and humose soils)')
+    INSERT INTO [PscIndexes] (ID,[Name]) values(1,'PSC Index 1')
     INSERT INTO [PscIndexes] (ID,[Name]) values(2,'PSC Index 2')
-    INSERT INTO [PscIndexes] (ID,[Name]) values(3,'PSC Index 3 (including calcareous soils)')
+    INSERT INTO [PscIndexes] (ID,[Name]) values(3,'PSC Index 3')
     SET IDENTITY_INSERT [dbo].[PscIndexes] OFF
+END
+
+IF EXISTS (SELECT 1 FROM [dbo].[PscIndexes])
+BEGIN
+    UPDATE [PscIndexes] SET [Name] = 'PSC Index 1' WHERE ID = 1
+    UPDATE [PscIndexes] SET [Name] = 'PSC Index 2' WHERE ID = 2
+    UPDATE [PscIndexes] SET [Name] = 'PSC Index 3' WHERE ID = 3
 END
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[ScotlandNMaxValues])
