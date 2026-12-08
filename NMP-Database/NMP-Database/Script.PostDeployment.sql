@@ -1415,11 +1415,12 @@ BEGIN
     SET IDENTITY_INSERT [dbo].[LivestockGroups] OFF    
 END
 
-
+GO
+DECLARE @Ostrich NVARCHAR(50) = N'Ostrich';
+DECLARE @Horse NVARCHAR(50) = N'Horse';
 IF NOT EXISTS (SELECT 1 FROM [dbo].[LivestockTypes])
 BEGIN
-    DECLARE @Ostrich NVARCHAR(50) = N'Ostrich';
-    DECLARE @Horse NVARCHAR(50) = N'Horse';
+    
     SET IDENTITY_INSERT [dbo].[LivestockTypes] ON
     INSERT [dbo].[LivestockTypes] ([ID], [LivestockGroupID], [Name], [ScotlandName], [NByUnit], [NByUnitCalc], [P2O5], [P2O5Calc], [Occupancy], [IsGrazing], [OrderBy]) VALUES
     (1, 1, N'Calf (all categories except veal) younger than 2 months', N'Calf, up to 3 months', 8.4, 8.4, 4.6, 4.6, NULL, 1, 1),
@@ -1472,8 +1473,6 @@ END
 --16-11-2026 Scotland livestock type names
 IF EXISTS (SELECT 1 FROM [dbo].[LivestockTypes])
 BEGIN
-DECLARE @Ostrich NVARCHAR(50) = N'Ostrich';
-DECLARE @Horse NVARCHAR(50) = N'Horse';
 UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Calf, up to 3 months' WHERE [ID] = 1
 UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Dairy heifer replacement, 3 to 13 months' WHERE [ID] = 3
 UPDATE [dbo].[LivestockTypes] SET [ScotlandName] = N'Dairy heifer replacement, 13 months to first calf ' WHERE [ID] = 4
