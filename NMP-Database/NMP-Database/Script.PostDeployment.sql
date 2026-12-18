@@ -2231,5 +2231,24 @@ BEGIN
     ALTER COLUMN [Year] INT NOT NULL;
 END
 
+--18-12-2026
+-- SnsAnalyses.SampleDate was not validated earlier, so it may fall outside the harvest year of its crop.
+-- Move SampleDate into Crops.Year, keeping day, month and time. DATEADD maps 29 Feb to 28 Feb in a non-leap year.
+IF EXISTS (
+    SELECT 1
+    FROM [dbo].[SnsAnalyses] sa
+    INNER JOIN [dbo].[Crops] c ON c.[ID] = sa.[CropID]
+    WHERE sa.[SampleDate] IS NOT NULL
+      AND YEAR(sa.[SampleDate]) <> c.[Year]
+)
+BEGIN
+    UPDATE sa
+    SET sa.[SampleDate] = DATEADD(YEAR, c.[Year] - YEAR(sa.[SampleDate]), sa.[SampleDate])
+    FROM [dbo].[SnsAnalyses] sa
+    INNER JOIN [dbo].[Crops] c ON c.[ID] = sa.[CropID]
+    WHERE sa.[SampleDate] IS NOT NULL
+      AND YEAR(sa.[SampleDate]) <> c.[Year];
+END
+
 
 GO -- do not remove this GO
